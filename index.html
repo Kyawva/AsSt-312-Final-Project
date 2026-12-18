@@ -290,80 +290,36 @@ button { font: inherit; }
 
 .case-analysis p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
 
-.insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--line); }
+.takeaway { margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--line); }
 
-.insight-grid h3 { margin: 0 0 9px; font: 500 19px var(--serif); }
+.takeaway h3 { margin: 0 0 8px; font: 500 19px var(--serif); }
 
-.insight-grid p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.takeaway-instruction { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 
-.patterns { padding: 100px 36px 108px; background: var(--paper-deep); }
-
-.patterns-inner { width: min(100%, 1170px); margin: auto; }
-
-.patterns h2 { margin: 0 0 13px; }
-
-.patterns-description { max-width: 730px; margin: 0; color: var(--muted); }
-
-.filter-group { display: flex; flex-wrap: wrap; gap: 9px; margin: 30px 0 22px; }
-
-.filter-button {
-  padding: 9px 15px;
-  border: 1px solid #c9c2b5;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
+.takeaway-disclosure summary {
+  min-height: 58px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: #fcfbf7;
   cursor: pointer;
-  font-size: 12px;
-  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  transition: border-color .18s ease;
 }
 
-.filter-button:hover, .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.takeaway-disclosure summary:hover { border-color: var(--red); }
 
-.chart-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(245px, .75fr); border: 1px solid var(--line); background: var(--paper); }
+.takeaway-disclosure[open] summary { border-bottom-color: transparent; }
 
-.theme-chart { padding: 23px 28px 26px; }
+.takeaway-content { margin: 0; padding: 18px; border: 1px solid var(--line); border-top: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
-.chart-status { margin: 0 0 13px; color: var(--muted); font: 11px var(--mono); }
-
-.theme-row {
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(135px, .8fr) minmax(90px, 1.2fr) 25px;
-  align-items: center;
-  gap: 16px;
-  padding: 13px 8px;
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  text-align: left;
-  font-size: 13px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
-
-.theme-row[aria-pressed="true"] { color: var(--red-dark); font-weight: 700; }
-
-.bar-track { height: 7px; overflow: hidden; background: #e8e3d9; }
-
-.bar-fill { display: block; width: 50%; height: 100%; background: var(--red); transition: width .25s ease; }
-
-.theme-count { text-align: right; font: 12px var(--mono); }
-
-.case-results { padding: 24px 26px; border-left: 1px solid var(--line); }
-
-.case-results ul { margin: 12px 0 0; padding: 0; list-style: none; }
-
-.case-results li { border-top: 1px solid var(--line); }
-
-.case-results li[hidden] { display: none; }
-
-.case-results li a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; text-decoration: none; font-size: 13px; }
-
-.case-results li a:hover { color: var(--red-dark); }
-
-.case-results li a span { color: var(--red); }
-
-.empty-results { color: var(--muted); font-size: 13px; }
 
 .conclusion { padding: 100px 36px 105px; text-align: center; }
 
@@ -515,8 +471,6 @@ button { font: inherit; }
   .chapter-intro h2 { max-width: 620px; }
   .chapter-question { margin-bottom: 28px; }
   .case-column { max-width: 700px; }
-  .insight-grid { gap: 22px; margin-top: 42px; }
-  .patterns { padding: 72px 24px 78px; }
   .conclusion { padding: 76px 24px 82px; }
   .detail-research { width: min(100% - 48px, 640px); }
   .detail-section { grid-template-columns: 48px 1fr; gap: 18px; padding: 38px 0; }
@@ -553,16 +507,9 @@ button { font: inherit; }
   .case-card { padding: 17px; }
   .case-meta { align-items: start; flex-direction: column; gap: 4px; margin-bottom: 16px; }
   .case-card h3 { font-size: 24px; }
-  .insight-grid { grid-template-columns: 1fr; gap: 20px; }
-  .chart-layout { grid-template-columns: 1fr; }
-  .theme-chart { padding: 19px 15px 20px; }
-  .theme-row { grid-template-columns: minmax(105px, .85fr) minmax(55px, 1fr) 20px; gap: 9px; font-size: 11px; }
-  .case-results { border-top: 1px solid var(--line); border-left: 0; padding: 20px 18px; }
   .detail-section { grid-template-columns: 1fr; gap: 6px; padding: 32px 0; }
   .detail-section .section-index { margin: 0; }
   .detail-sources { padding: 52px 18px 56px; }
-  .filter-group { gap: 7px; }
-  .filter-button { padding: 8px 11px; font-size: 11px; }
   .site-footer { min-height: 74px; }
   .site-footer .wordmark { font-size: 9px; }
   .back-to-top { font-size: 12px; }
@@ -587,7 +534,6 @@ button { font: inherit; }
         <nav class="primary-nav" aria-label="Primary">
           <a href="#about">About</a>
           <a href="#explore">Explore</a>
-          <a href="#patterns">Patterns</a>
         </nav>
       </div>
     </header>
@@ -622,29 +568,22 @@ button { font: inherit; }
               <p class="section-index">The research</p>
               <h2 id="explore-title">Explore the research</h2>
             </div>
-            <span class="section-note">Four lines of inquiry</span>
           </div>
           <div class="inquiry-grid">
-            <a class="inquiry-card" href="#research-historical-context">
+            <a class="inquiry-card" href="self-representation.html">
               <span class="inquiry-number">01</span>
-              <h3>Historical context</h3>
-              <p>How have history and media shaped the stories Asian Americans can tell?</p>
-              <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="inquiry-card" href="#research-self-representation">
-              <span class="inquiry-number">02</span>
               <h3>Self-representation</h3>
               <p>How are Asian Americans using media and digital platforms to tell their own stories?</p>
               <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="inquiry-card" href="#research-collective-identity">
-              <span class="inquiry-number">03</span>
+            <a class="inquiry-card" href="#collective-identity">
+              <span class="inquiry-number">02</span>
               <h3>Collective identity</h3>
               <p>How do shared experiences create a sense of belonging?</p>
               <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="inquiry-card" href="#research-digital-contradictions">
-              <span class="inquiry-number">04</span>
+            <a class="inquiry-card" href="#digital-contradictions">
+              <span class="inquiry-number">03</span>
               <h3>Digital contradictions</h3>
               <p>Does greater visibility necessarily mean better representation?</p>
               <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
@@ -654,41 +593,10 @@ button { font: inherit; }
       </section>
 
       <div class="chapters">
-        <section class="chapter" id="historical-context" aria-labelledby="history-title">
-          <div class="chapter-main">
-            <div class="chapter-intro">
-              <p class="chapter-label">01 <span>/</span> Historical context</p>
-              <h2 id="history-title">The histories behind the images</h2>
-              <p class="chapter-question">How have changing media and political histories shaped the ways Asian Americans are seen and heard?</p>
-              <h3 class="small-heading">Background</h3>
-              <p>Asian American representation has been shaped by exclusionary laws, racial stereotypes, community organizing, and generations of people making their own platforms. This history is not one shared story, but many histories that overlap and diverge.</p>
-            </div>
-            <div class="case-column">
-              <p class="small-heading case-heading">Historical touchstones</p>
-              <article class="case-card">
-                <div class="case-meta"><span class="media-type">1882 · Immigration law</span><a href="https://www.archives.gov/milestone-documents/chinese-exclusion-act" target="_blank" rel="noopener noreferrer">National Archives <span aria-hidden="true">↗</span></a></div>
-                <h3>Chinese Exclusion Act</h3>
-                <p>Federal law barred Chinese laborers from immigrating, giving legal force to the idea that people of Asian descent could be treated as outsiders.</p>
-              </article>
-              <article class="case-card">
-                <div class="case-meta"><span class="media-type">1968 · Community organizing</span><a href="https://www.aasc.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA Asian American Studies Center <span aria-hidden="true">↗</span></a></div>
-                <h3>A coalition takes shape</h3>
-                <p>During the Asian American movement, activists used a shared political identity to organize across communities and challenge whose stories institutions recognized.</p>
-              </article>
-            </div>
-          </div>
-          <div class="insight-grid">
-            <div><h3>Pattern analysis</h3><p>Media narratives do not arise in isolation. Laws and public attitudes shape who is treated as belonging, while communities create their own ways to document and represent themselves.</p></div>
-            <div><h3>Course connection</h3><p>“Asian American” can describe a political coalition without implying a single culture or experience. Pay attention to both the histories people share and the differences within the coalition.</p></div>
-            <div><h3>Reflection</h3><p>Ask what earlier narratives a new image or platform inherits—and whose work has challenged those narratives over time.</p></div>
-          </div>
-          <a class="chapter-cta" href="#research-historical-context">Explore more <span aria-hidden="true">↗</span></a>
-        </section>
-
         <section class="chapter" id="self-representation" aria-labelledby="self-title">
           <div class="chapter-main">
             <div class="chapter-intro">
-              <p class="chapter-label">02 <span>/</span> Self-representation</p>
+              <p class="chapter-label">01 <span>/</span> Self-representation</p>
               <h2 id="self-title">From representation to self-representation</h2>
               <p class="chapter-question">How are Asian Americans using digital platforms to tell their own stories?</p>
               <h3 class="small-heading">Background</h3>
@@ -696,7 +604,7 @@ button { font: inherit; }
             </div>
             <div class="case-column">
               <p class="small-heading case-heading">Case studies</p>
-              <article class="case-card" id="self-representation-case-1" data-case data-chapter="self-representation" data-themes="cultural family">
+              <article class="case-card">
                 <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube trailer</span><a href="https://www.youtube.com/watch?v=RofpAjqwMa8" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
                 <h3>The Farewell</h3>
                 <p class="case-byline">Lulu Wang · A24</p>
@@ -706,7 +614,7 @@ button { font: inherit; }
                   <p>A family dilemma makes room for a specific story without asking one character to represent an entire culture.</p>
                 </details>
               </article>
-              <article class="case-card" id="self-representation-case-2" data-case data-chapter="self-representation" data-themes="belonging">
+              <article class="case-card">
                 <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube short</span><a href="https://www.youtube.com/watch?v=yU58jrx4pXs" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
                 <h3>Just Another Nice Guy — Part 1</h3>
                 <p class="case-byline">Wong Fu Productions</p>
@@ -718,18 +626,21 @@ button { font: inherit; }
               </article>
             </div>
           </div>
-          <div class="insight-grid">
-            <div><h3>Pattern analysis</h3><p>Both works center Asian American characters without making ethnicity the only thing the audience is asked to notice. One makes room for a family dilemma; the other puts Asian American leads in a familiar romantic comedy.</p></div>
-            <div><h3>Course connection</h3><p>Read alongside <em>What Asians Think</em>, these examples illustrate what it can mean to represent a community from the inside out: start with the concerns of the people in the story, rather than with what outsiders expect to see.</p></div>
-            <div><h3>Reflection</h3><p>Self-representation means having room to tell specific and sometimes ordinary stories. It doesn’t require any one creator to speak for everyone.</p></div>
+          <div class="takeaway">
+            <h3>Takeaway</h3>
+            <p class="takeaway-instruction">Click the blank area below to reveal the takeaway.</p>
+            <details class="takeaway-disclosure">
+              <summary><span class="visually-hidden">Click to reveal the takeaway</span></summary>
+              <p class="takeaway-content">Self-representation lets people shape the stories told about them. These examples center specific, everyday experiences without asking one character or creator to speak for everyone.</p>
+            </details>
           </div>
-          <a class="chapter-cta" href="#research-self-representation">Explore more <span aria-hidden="true">↗</span></a>
+          <a class="chapter-cta" href="self-representation.html">Explore more <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="chapter" id="collective-identity" aria-labelledby="collective-title">
           <div class="chapter-main">
             <div class="chapter-intro">
-              <p class="chapter-label">03 <span>/</span> Collective identity</p>
+              <p class="chapter-label">02 <span>/</span> Collective identity</p>
               <h2 id="collective-title">From individual experiences to collective identity</h2>
               <p class="chapter-question">How do shared experiences create a sense of belonging?</p>
               <h3 class="small-heading">Background</h3>
@@ -737,7 +648,7 @@ button { font: inherit; }
             </div>
             <div class="case-column">
               <p class="small-heading case-heading">Case studies</p>
-              <article class="case-card" id="collective-identity-case-1" data-case data-chapter="collective-identity" data-themes="cultural family stereotypes belonging">
+              <article class="case-card">
                 <div class="case-meta"><span class="media-type"><span aria-hidden="true">◉</span> Facebook community</span><a href="https://www.facebook.com/groups/1343933772408499/" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
                 <h3>Subtle Asian Traits</h3>
                 <p class="case-byline">Member-created diaspora community</p>
@@ -750,18 +661,21 @@ button { font: inherit; }
               </article>
             </div>
           </div>
-          <div class="insight-grid">
-            <div><h3>Pattern analysis</h3><p>Jokes about immigrant parents, language, and family expectations give members an easy way to recognize one another. The same shorthand can make people feel left out when their experiences don’t fit the joke.</p></div>
-            <div><h3>Course connection</h3><p>Collective identity is made through participation. A meme becomes a shared reference because people respond to it, circulate it, and adapt it, not because everyone in the group lives the same way.</p></div>
-            <div><h3>Reflection</h3><p>A community can be generous and exclusionary at the same time. Ask whose experiences get recognized as relatable and whose require more explanation.</p></div>
+          <div class="takeaway">
+            <h3>Takeaway</h3>
+            <p class="takeaway-instruction">Click the blank area below to reveal the takeaway.</p>
+            <details class="takeaway-disclosure">
+              <summary><span class="visually-hidden">Click to reveal the takeaway</span></summary>
+              <p class="takeaway-content">Shared humor and memes can build belonging through participation, but shorthand may leave out people whose lives do not fit. Ask whose experiences are treated as relatable and whose need more explanation.</p>
+            </details>
           </div>
-          <a class="chapter-cta" href="#research-collective-identity">Explore more <span aria-hidden="true">↗</span></a>
+          <a class="chapter-cta" href="#collective-identity">Explore more <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="chapter" id="digital-contradictions" aria-labelledby="contradictions-title">
           <div class="chapter-main">
             <div class="chapter-intro">
-              <p class="chapter-label">04 <span>/</span> Digital contradictions</p>
+              <p class="chapter-label">03 <span>/</span> Digital contradictions</p>
               <h2 id="contradictions-title">The contradictions of digital representation</h2>
               <p class="chapter-question">Does greater visibility necessarily mean better representation?</p>
               <h3 class="small-heading">Background</h3>
@@ -769,7 +683,7 @@ button { font: inherit; }
             </div>
             <div class="case-column">
               <p class="small-heading case-heading">Case studies</p>
-              <article class="case-card" id="digital-contradictions-case-1" data-case data-chapter="digital-contradictions" data-themes="stereotypes">
+              <article class="case-card">
                 <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube sketch</span><a href="https://www.youtube.com/watch?v=DWynJkN5HbQ" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
                 <h3>What kind of Asian are you?</h3>
                 <p class="case-byline">Ken Tanaka &amp; David Neptune</p>
@@ -781,362 +695,24 @@ button { font: inherit; }
               </article>
             </div>
           </div>
-          <div class="insight-grid">
-            <div><h3>Pattern analysis</h3><p>The sketch makes an old assumption visible by reversing who is asked to explain their ancestry. Compare that with the previous case: recognizable shorthand can build solidarity, but it can also flatten differences if the audience treats it as a rule.</p></div>
-            <div><h3>Course connection</h3><p>Distinguish visibility from representational power. Being seen matters, but so does who sets the terms of recognition and whose perspective the audience is invited to inhabit.</p></div>
-            <div><h3>Reflection</h3><p>A more useful question than “Is there more representation?” is “Who gets to appear as an individual, and who is still asked to stand for a whole group?”</p></div>
+          <div class="takeaway">
+            <h3>Takeaway</h3>
+            <p class="takeaway-instruction">Click the blank area below to reveal the takeaway.</p>
+            <details class="takeaway-disclosure">
+              <summary><span class="visually-hidden">Click to reveal the takeaway</span></summary>
+              <p class="takeaway-content">Visibility is not the same as representational power. Consider who sets the terms of representation and who benefits from attention. A critique can expose a stereotype while also risking its repetition.</p>
+            </details>
           </div>
-          <a class="chapter-cta" href="#research-digital-contradictions">Explore more <span aria-hidden="true">↗</span></a>
+          <a class="chapter-cta" href="#digital-contradictions">Explore more <span aria-hidden="true">↗</span></a>
         </section>
       </div>
 
-      <section class="patterns" id="patterns" aria-labelledby="patterns-title">
-        <div class="patterns-inner">
-          <p class="chapter-label">05 <span>/</span> Pattern visualization</p>
-          <h2 id="patterns-title">What keeps showing up?</h2>
-          <p class="patterns-description">Compare the themes across the case studies. Each example can count toward more than one theme. These counts describe this small, purposive sample, not Asian American social media as a whole.</p>
-          <div class="filter-group" role="group" aria-label="Filter sample by chapter">
-            <button type="button" class="filter-button is-active" data-chapter-filter="all" aria-pressed="true">All cases</button>
-            <button type="button" class="filter-button" data-chapter-filter="self-representation" aria-pressed="false">Self-representation</button>
-            <button type="button" class="filter-button" data-chapter-filter="collective-identity" aria-pressed="false">Collective identity</button>
-            <button type="button" class="filter-button" data-chapter-filter="digital-contradictions" aria-pressed="false">Digital contradictions</button>
-          </div>
-          <div class="chart-layout">
-            <div class="theme-chart" role="group" aria-label="Theme frequency bar chart">
-              <p class="chart-status" aria-live="polite">4 cases in view · Select a theme to see its examples</p>
-              <button type="button" class="theme-row" data-theme-filter="cultural" aria-pressed="false">
-                <span>Cultural identity</span><span class="bar-track"><span class="bar-fill" data-bar="cultural"></span></span><span class="theme-count" data-count="cultural">2</span>
-              </button>
-              <button type="button" class="theme-row" data-theme-filter="family" aria-pressed="false">
-                <span>Family expectations</span><span class="bar-track"><span class="bar-fill" data-bar="family"></span></span><span class="theme-count" data-count="family">2</span>
-              </button>
-              <button type="button" class="theme-row" data-theme-filter="stereotypes" aria-pressed="false">
-                <span>Stereotypes</span><span class="bar-track"><span class="bar-fill" data-bar="stereotypes"></span></span><span class="theme-count" data-count="stereotypes">2</span>
-              </button>
-              <button type="button" class="theme-row" data-theme-filter="belonging" aria-pressed="false">
-                <span>Belonging</span><span class="bar-track"><span class="bar-fill" data-bar="belonging"></span></span><span class="theme-count" data-count="belonging">2</span>
-              </button>
-            </div>
-            <div class="case-results">
-              <p class="small-heading">Cases in this view</p>
-              <ul id="case-results-list">
-                <li data-result="self-representation-case-1"><a href="#self-representation-case-1">The Farewell <span aria-hidden="true">↗</span></a></li>
-                <li data-result="self-representation-case-2"><a href="#self-representation-case-2">Just Another Nice Guy — Part 1 <span aria-hidden="true">↗</span></a></li>
-                <li data-result="collective-identity-case-1"><a href="#collective-identity-case-1">Subtle Asian Traits <span aria-hidden="true">↗</span></a></li>
-                <li data-result="digital-contradictions-case-1"><a href="#digital-contradictions-case-1">What kind of Asian are you? <span aria-hidden="true">↗</span></a></li>
-              </ul>
-              <p class="empty-results" hidden>No cases match these filters.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="conclusion" aria-labelledby="conclusion-title">
-        <p class="chapter-label">06 <span>/</span> Conclusion</p>
+        <p class="chapter-label">04 <span>/</span> Conclusion</p>
         <h2 id="conclusion-title">Visibility changes who can speak. <em>It doesn’t make everyone heard.</em></h2>
         <p>Social media has created new opportunities for Asian Americans to define their identities and connect with one another. But greater visibility does not automatically eliminate stereotypes, cultural generalizations, or unequal representation.</p>
       </section>
     
-<div class="offline-research-detail" id="research-historical-context">
-      <section class="detail-hero" aria-labelledby="detail-title-historical-context">
-        <div class="detail-hero-copy">
-          <p class="eyebrow"><span></span>Research 01 / 04</p>
-          <h1 id="detail-title-historical-context">The histories behind the images</h1>
-          <p class="hero-lede">How have changing media and political histories shaped the ways Asian Americans are seen and heard?</p>
-          <p class="hero-description">Asian American representation did not begin with social media. It has been shaped by exclusionary laws, racial stereotypes, community organizing, and generations of people making their own platforms.</p>
-          <a class="text-link hero-link" href="#explore">All research sections <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="detail-art">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5IaXN0b3J5IGFuZCBtZWRpYTwvdGl0bGU+DQogIDxkZXNjIGlkPSJkZXNjcmlwdGlvbiI+QW4gaWxsdXN0cmF0ZWQgYXJjaGl2YWwgcGFnZSB3aXRoIGxheWVyZWQgaGVhZGxpbmVzIGFuZCBhIHRpbWVsaW5lLjwvZGVzYz4NCiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNkN2M1YWQiLz4NCiAgPHBhdGggZD0iTTkyIDU0aDYxNnY0OTJIOTJ6IiBmaWxsPSIjZjlmN2YxIi8+DQogIDxwYXRoIGQ9Ik05MiA1NGg2MTZ2MjJIOTJ6IiBmaWxsPSIjMTkyMzM2Ii8+DQogIDx0ZXh0IHg9IjEyOCIgeT0iMTI2IiBmaWxsPSIjYTYzZjNkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNyIgbGV0dGVyLXNwYWNpbmc9IjMiPkFSQ0hJVkUgLyBDT01NVU5JVFkgU1RPUklFUzwvdGV4dD4NCiAgPHBhdGggZD0iTTEyOCAxNTNoMzQ2djdIMTI4em0wIDE3aDMwMHY0SDEyOHoiIGZpbGw9IiMxOTIzMzYiLz4NCiAgPHBhdGggZD0iTTEyOCAyMDJoMjM4djE5N0gxMjh6IiBmaWxsPSIjZDlkNGM4Ii8+DQogIDxwYXRoIGQ9Ik0xNDUgMjE4aDIwNXY4N0gxNDV6IiBmaWxsPSIjYTYzZjNkIi8+DQogIDxwYXRoIGQ9Ik0xNTcgMzQ0aDE3OHY2SDE1N3ptMCAxNGgxNjJ2NEgxNTd6bTAgMTVoMTc3djRIMTU3em0wIDE1aDE0MXY0SDE1N3oiIGZpbGw9IiM2NTY2NjAiLz4NCiAgPHBhdGggZD0iTTQwMCAyMDJoMjcwdjE5N0g0MDB6IiBmaWxsPSIjZjFlZWU1Ii8+DQogIDxwYXRoIGQ9Ik00MjUgMjMyaDIxOW0tMjE5IDQ3aDIxOW0tMjE5IDQ3aDIxOSIgc3Ryb2tlPSIjZDlkNGM4IiBzdHJva2Utd2lkdGg9IjIiLz4NCiAgPHBhdGggZD0iTTQ0MCAyMzJ2OTQiIHN0cm9rZT0iI2E2M2YzZCIgc3Ryb2tlLXdpZHRoPSI0Ii8+DQogIDxjaXJjbGUgY3g9IjQ0MCIgY3k9IjIzMiIgcj0iOSIgZmlsbD0iI2E2M2YzZCIvPg0KICA8Y2lyY2xlIGN4PSI0NDAiIGN5PSIyNzkiIHI9IjkiIGZpbGw9IiNhNjNmM2QiLz4NCiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMzI2IiByPSI5IiBmaWxsPSIjYTYzZjNkIi8+DQogIDx0ZXh0IHg9IjQ2NCIgeT0iMjM5IiBmaWxsPSIjMTkyMzM2IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIj4xODgyIMK3IEVYQ0xVU0lPTjwvdGV4dD4NCiAgPHRleHQgeD0iNDY0IiB5PSIyODYiIGZpbGw9IiMxOTIzMzYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiPjE5NDIgwrcgRElTUExBQ0VNRU5UPC90ZXh0Pg0KICA8dGV4dCB4PSI0NjQiIHk9IjMzMyIgZmlsbD0iIzE5MjMzNiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyI+MTk2OCDCtyBDT0FMSVRJT048L3RleHQ+DQogIDxwYXRoIGQ9Ik0xMjggNDM1aDU0MiIgc3Ryb2tlPSIjZDlkNGM4IiBzdHJva2Utd2lkdGg9IjIiLz4NCiAgPHBhdGggZD0iTTEyOCA0NjVoNDkydjdIMTI4em0wIDE3aDUzMnY0SDEyOHptMCAxNWg0NTh2NEgxMjh6IiBmaWxsPSIjNjU2NjYwIi8+DQogIDxwYXRoIGQ9Ik05MiA1NGgxN3Y0OTJIOTJ6IiBmaWxsPSIjYTYzZjNkIiBvcGFjaXR5PSIuOCIvPg0KPC9zdmc+DQo=" alt="Editorial illustration of a newspaper page with a timeline and archival markers." />
-          <figcaption><span>Fig. 01 &nbsp; Stories, identity, and media</span><span>Editorial collage</span></figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-research" aria-label="Historical context research">
-        
-          <article class="detail-section">
-            <p class="section-index">01</p>
-            <div>
-              <h2>Representation has a history</h2>
-              
-                <p>Asian American communities have never shared one single media story. Different migration histories, languages, and identities have been filtered through changing ideas about who belongs in the United States.</p>
-              
-                <p>In the late nineteenth and early twentieth centuries, exclusionary immigration laws and racialized popular culture helped cast people of Asian descent as permanently foreign. Those narratives persisted even as Asian American communities built newspapers, organizations, and cultural institutions of their own.</p>
-              
-                <p>During World War II, Executive Order 9066 enabled the forced removal and incarceration of Japanese Americans. Its history shows how official narratives and media can reinforce racialized suspicion, with consequences far beyond representation on screen.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">02</p>
-            <div>
-              <h2>A coalition and a movement</h2>
-              
-                <p>The term “Asian American” took hold as a political identity during the Asian American movement of the late 1960s. Activists used it to build solidarity across communities and to challenge the absence of their histories from public institutions and mainstream media.</p>
-              
-                <p>That coalition was—and remains—diverse. Its history includes disagreement about who is represented, whose concerns receive attention, and how solidarity can make room for differences.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">03</p>
-            <div>
-              <h2>From gatekeeping to new platforms</h2>
-              
-                <p>Film, television, journalism, and publishing have often limited which Asian American stories reach a broad audience. Community media and independent creators have offered ways to document experiences and tell stories outside those channels.</p>
-              
-                <p>Digital platforms extend that possibility, but they do not erase older structures. Algorithms, commercial incentives, and familiar stereotypes still influence what becomes visible and whose work is amplified.</p>
-              
-            </div>
-          </article>
-        
-      </section>
-
-      <section class="detail-sources" aria-labelledby="sources-title-historical-context">
-        <p class="chapter-label">01 <span>/</span> Further reading</p>
-        <h2 id="sources-title-historical-context">Sources &amp; examples</h2>
-        <p>Continue exploring the history, reporting, and creative work behind this section.</p>
-        <ul>
-          
-            <li><a href="https://www.archives.gov/milestone-documents/chinese-exclusion-act" target="_blank" rel="noopener noreferrer">National Archives: Chinese Exclusion Act (1882) <span aria-hidden="true">↗</span></a></li>
-          
-            <li><a href="https://www.archives.gov/milestone-documents/executive-order-9066" target="_blank" rel="noopener noreferrer">National Archives: Executive Order 9066 (1942) <span aria-hidden="true">↗</span></a></li>
-          
-            <li><a href="https://www.aasc.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA Asian American Studies Center <span aria-hidden="true">↗</span></a></li>
-          
-        </ul>
-      </section>
-
-      <section class="detail-return">
-        <p class="chapter-label">Keep exploring</p>
-        <h2>One story opens onto many more.</h2>
-        <a class="chapter-cta" href="#explore">Return to all research <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
-<div class="offline-research-detail" id="research-self-representation">
-      <section class="detail-hero" aria-labelledby="detail-title-self-representation">
-        <div class="detail-hero-copy">
-          <p class="eyebrow"><span></span>Research 02 / 04</p>
-          <h1 id="detail-title-self-representation">From representation to self-representation</h1>
-          <p class="hero-lede">How are Asian Americans using media and digital platforms to tell their own stories?</p>
-          <p class="hero-description">Self-representation shifts who gets to create, frame, and circulate stories. It makes room for specific lives and perspectives without asking one person or work to speak for everyone.</p>
-          <a class="text-link hero-link" href="#explore">All research sections <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="detail-art">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5JZGVudGl0eSBpbiB0aGUgZGlnaXRhbCBhZ2U8L3RpdGxlPg0KICA8ZGVzYyBpZD0iZGVzY3JpcHRpb24iPkFuIGVkaXRvcmlhbCBjb2xsYWdlIG9mIHR3byBmaWd1cmVzLCBsYXllcmVkIHRvcm4tcGFwZXIgc2hhcGVzLCBhbmQgYSBwaG9uZSBvdXRsaW5lLjwvZGVzYz4NCiAgPGRlZnM+DQogICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPg0KICAgICAgPGNpcmNsZSBjeD0iMiIgY3k9IjMiIHI9IjAuNyIgZmlsbD0iIzE5MjMzNiIgb3BhY2l0eT0iLjE4Ii8+DQogICAgICA8Y2lyY2xlIGN4PSI5IiBjeT0iOCIgcj0iMC41NSIgZmlsbD0iIzE5MjMzNiIgb3BhY2l0eT0iLjEyIi8+DQogICAgPC9wYXR0ZXJuPg0KICAgIDxjbGlwUGF0aCBpZD0icGFwZXIiPg0KICAgICAgPHBhdGggZD0iTTMyIDI1aDczOHY1NDhIMzJsMTItMjQtOS0yNCAxMy0yNy0xMi0yNCAxNC0yNC0xMy0yNiAxNC0yNS0xMy0yNiAxMy0yNi0xMi0yNiAxMy0yNi0xMi0yNyAxMi0yNC0xMS0yNSAxMy0yNC0xMi0yNyAxMy0yNC0xMi0yNiAxMi0yNi0xMi0yNSAxMi0yNi0xMy0yNCAxMy0yNS0xMy0yNSAxMy0yNS0xMi0yNSAxMi0yNS0xMC0yNXoiLz4NCiAgICA8L2NsaXBQYXRoPg0KICA8L2RlZnM+DQogIDxnIGNsaXAtcGF0aD0idXJsKCNwYXBlcikiPg0KICAgIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZDdjNWFkIi8+DQogICAgPHBhdGggZD0iTS0yNSAwaDQ5M0wzMDUgNjAwSC0yNXoiIGZpbGw9IiNhODQ0NDAiLz4NCiAgICA8cGF0aCBkPSJNNTA1LTIyaDMxNXY2NTBINTcwTDQwNyAzMjZ6IiBmaWxsPSIjZTlkZmNmIi8+DQogICAgPHBhdGggZD0iTTM4IDUybDI1MC01NSAxOTQgMTc2LTEyNyAzNTNMNjAgNDgxeiIgZmlsbD0iI2M5OTU3MyIvPg0KICAgIDxwYXRoIGQ9Ik0zNDQgMzBsMTgwIDExIDg2IDUxMC0yNTAtMzktOTUtMjA1eiIgZmlsbD0iIzI2MzQ0OCIvPg0KICAgIDxwYXRoIGQ9Ik02NiAzODZsMTIyLTEyOCAxNTIgNzctNDYgMTk3LTE5NyAxM3oiIGZpbGw9IiNlZWU3ZDkiLz4NCiAgICA8cGF0aCBkPSJNNDYyIDEwNmwyNjQgMzctNDEgMzM3LTIyMiA0Ny01Ny0xOTd6IiBmaWxsPSIjYTg0MzNkIi8+DQogICAgPHBhdGggZD0iTTE3OSA4M2M0Ny00MiAxMjQtMTkgMTQzIDM4IDExIDMyIDYgNjktMTIgOTRsMjggNDEtNTMgMjItNTMtMzdjLTU5LTUtOTItNTQtODQtMTA3IDQtMjEgMTQtMzkgMzEtNTF6IiBmaWxsPSIjZWRjN2E2Ii8+DQogICAgPHBhdGggZD0iTTE1OCAxMjhjLTgtNTAgMzAtOTkgODUtMTA0IDQ0LTUgODYgMjIgOTYgNjItMjQtMTQtNDYtMTUtNjQtNC0xMC0yMi00Ny0yMS02NiAzLTE3IDIwLTIxIDQ4LTE4IDgzbC0yMiA4Yy04LTE1LTEyLTMxLTExLTQ4eiIgZmlsbD0iIzE5MjMzNiIvPg0KICAgIDxwYXRoIGQ9Ik0zNDkgMjAybC0xMCAyOCAxNiA2LTE2IDE3IDEwIDE4LTIxIDgtNy0zMCAxNC00OHoiIGZpbGw9IiNiNDZmNTciLz4NCiAgICA8cGF0aCBkPSJNNDkwIDkzYzQ5LTE4IDEwNSAzIDEyNyA0OCAyMCA0MCAxNCA5Mi0xMyAxMjVsMjYgNTEtNTggMTctNDQtNDRjLTU3IDItOTUtMzctOTgtOTEtMi00OSAyMC05MSA2MC0xMDZ6IiBmaWxsPSIjZTdiODk0Ii8+DQogICAgPHBhdGggZD0iTTQ0NyAxNDJjMTEtNzAgNzctMTAxIDEzNy03OCAzMiAxMyA1NCA0MSA2MSA3NC0zMS0xNi01Ni0xMi03NiA2LTExLTIxLTQwLTI2LTYxLTgtMjUgMjItMzEgNTYtMjMgOTZsLTI4IDVjLTEzLTMxLTE2LTYzLTEwLTk1eiIgZmlsbD0iIzE3MjQzYSIvPg0KICAgIDxwYXRoIGQ9Ik01OTcgMjYxbDIwIDMwLTE2IDE4IDIgMjQtMzcgNi0xOS00MHoiIGZpbGw9IiNiODc2NWUiLz4NCiAgICA8cGF0aCBkPSJNOTMgNDMxYzQ1LTU0IDExMS03MiAxNjYtNDggMzggMTcgNjMgNTMgNzMgMTExbC0xNCAxMDZIMjdsMTctOTNjOC0zMiAyNC01NyA0OS03NnoiIGZpbGw9IiMyODM2NGEiLz4NCiAgICA8cGF0aCBkPSJNNDg4IDM3NGM0Mi0zNCA5Ni0zNiAxMzYtOSAzNyAyNSA2MSA3NCA2OCAxNDNsLTMgOTJINDM4bDgtMTM5YzYtNDAgMjAtNzAgNDItODd6IiBmaWxsPSIjZjFlN2Q1Ii8+DQogICAgPHBhdGggZD0iTTQwOSAwdjYwME00MDggMGgxNHY2MDBoLTE0eiIgZmlsbD0iI2Y5ZjdmMSIgb3BhY2l0eT0iLjgiLz4NCiAgICA8cGF0aCBkPSJNNjUgNzBsNzggMTJNNzggODNsNzIgMTFNNjQ3IDQ0M2w1NCA5TTY0MSA0NTdsNTggOSIgc3Ryb2tlPSIjZjlmN2YxIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii41Ii8+DQogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMzgyIDMxNCkiPg0KICAgICAgPHJlY3QgeD0iMzQwIiB5PSIxODgiIHdpZHRoPSI5MiIgaGVpZ2h0PSIxNjYiIHJ4PSIxMyIgZmlsbD0iIzE5MjMzNiIgc3Ryb2tlPSIjZjlmN2YxIiBzdHJva2Utd2lkdGg9IjUiLz4NCiAgICAgIDxyZWN0IHg9IjM0OSIgeT0iMjA1IiB3aWR0aD0iNzQiIGhlaWdodD0iMTMwIiByeD0iNCIgZmlsbD0iI2QzYTI4MiIvPg0KICAgICAgPGNpcmNsZSBjeD0iMzg2IiBjeT0iMzQ1IiByPSI0IiBmaWxsPSIjZjlmN2YxIi8+DQogICAgICA8cGF0aCBkPSJNMzYwIDI5MWwxOS0yNCAxOSAxNCAxNS0yNHY3MmgtNTN6IiBmaWxsPSIjYTg0NDQwIi8+DQogICAgPC9nPg0KICAgIDxwYXRoIGQ9Ik0wIDBoODAwdjYwMEgweiIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii41Ii8+DQogIDwvZz4NCiAgPHBhdGggZD0iTTMyIDI1aDczOHY1NDhIMzJsMTItMjQtOS0yNCAxMy0yNy0xMi0yNCAxNC0yNC0xMy0yNiAxNC0yNS0xMy0yNiAxMy0yNi0xMi0yNiAxMy0yNi0xMi0yNyAxMi0yNC0xMS0yNSAxMy0yNC0xMi0yNyAxMy0yNC0xMi0yNiAxMi0yNi0xMi0yNSAxMi0yNi0xMy0yNCAxMy0yNS0xMy0yNSAxMy0yNS0xMi0yNSAxMi0yNS0xMC0yNXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5ZjdmMSIgc3Ryb2tlLXdpZHRoPSI0IiBvcGFjaXR5PSIuOCIvPg0KPC9zdmc+DQo=" alt="Editorial collage of two figures, layered torn-paper shapes, and a phone outline." />
-          <figcaption><span>Fig. 02 &nbsp; Stories, identity, and media</span><span>Editorial collage</span></figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-research" aria-label="Self-representation research">
-        
-          <article class="detail-section">
-            <p class="section-index">01</p>
-            <div>
-              <h2>Who controls the story?</h2>
-              
-                <p>For much of U.S. media history, Asian characters were written through outsider expectations: as stereotypes, side characters, or symbols of cultural difference. More screen time alone cannot guarantee that people have agency in how they are portrayed.</p>
-              
-                <p>Self-representation asks who is making a story, whose point of view guides it, and whether characters get to be complicated people rather than stand-ins for a whole community.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">02</p>
-            <div>
-              <h2>Specific stories, wider possibilities</h2>
-              
-                <p>Lulu Wang’s film The Farewell follows Billi, a Chinese American woman navigating a family decision across generations and continents. Its focus on one family’s particular experience shows how cultural specificity can carry a story without claiming to represent every Asian American family.</p>
-              
-                <p>Online video and independent production also let creators build audiences beyond traditional gatekeepers. Wong Fu Productions, for example, has made Asian American characters central to everyday stories about relationships, friendship, and growing up.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">03</p>
-            <div>
-              <h2>A practice, not a single answer</h2>
-              
-                <p>There is no one authentic way to represent a diverse population. A stronger question is whether creators have room to make choices, whether audiences encounter varied perspectives, and whether the work can be understood on its own terms.</p>
-              
-                <p>Digital publishing can widen that room, while platform rules and attention economies continue to shape which voices travel farthest.</p>
-              
-            </div>
-          </article>
-        
-      </section>
-
-      <section class="detail-sources" aria-labelledby="sources-title-self-representation">
-        <p class="chapter-label">02 <span>/</span> Further reading</p>
-        <h2 id="sources-title-self-representation">Sources &amp; examples</h2>
-        <p>Continue exploring the history, reporting, and creative work behind this section.</p>
-        <ul>
-          
-            <li><a href="https://a24films.com/films/the-farewell" target="_blank" rel="noopener noreferrer">The Farewell — A24 <span aria-hidden="true">↗</span></a></li>
-          
-            <li><a href="https://www.wongfuproductions.com/" target="_blank" rel="noopener noreferrer">Wong Fu Productions <span aria-hidden="true">↗</span></a></li>
-          
-        </ul>
-      </section>
-
-      <section class="detail-return">
-        <p class="chapter-label">Keep exploring</p>
-        <h2>One story opens onto many more.</h2>
-        <a class="chapter-cta" href="#explore">Return to all research <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
-<div class="offline-research-detail" id="research-collective-identity">
-      <section class="detail-hero" aria-labelledby="detail-title-collective-identity">
-        <div class="detail-hero-copy">
-          <p class="eyebrow"><span></span>Research 03 / 04</p>
-          <h1 id="detail-title-collective-identity">From individual experiences to collective identity</h1>
-          <p class="hero-lede">How do shared experiences create a sense of belonging across difference?</p>
-          <p class="hero-description">Communities form through shared references, conversation, and participation. Online spaces can help people recognize one another while still reflecting only part of a community’s diversity.</p>
-          <a class="text-link hero-link" href="#explore">All research sections <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="detail-art">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5Db2xsZWN0aXZlIGlkZW50aXR5PC90aXRsZT4NCiAgPGRlc2MgaWQ9ImRlc2NyaXB0aW9uIj5BIG1vc2FpYyBvZiBvdmVybGFwcGluZyBjb252ZXJzYXRpb24gY2FyZHMgYW5kIGNvbm5lY3RlZCBjb21tdW5pdHkgbWFya2Vycy48L2Rlc2M+DQogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZTlkZmNmIi8+DQogIDxwYXRoIGQ9Ik0xMTEgOTBoNDA3djE5MkgxMTF6IiBmaWxsPSIjMTkyMzM2Ii8+DQogIDxwYXRoIGQ9Ik0xNjYgMTM1aDI5OHY4SDE2NnptMCAyM2gyMjB2NUgxNjZ6IiBmaWxsPSIjZjlmN2YxIi8+DQogIDxjaXJjbGUgY3g9IjE3MSIgY3k9IjIyMiIgcj0iMTgiIGZpbGw9IiNhNjNmM2QiLz4NCiAgPGNpcmNsZSBjeD0iMjI2IiBjeT0iMjIyIiByPSIxOCIgZmlsbD0iI2Q3YzVhZCIvPg0KICA8Y2lyY2xlIGN4PSIyODEiIGN5PSIyMjIiIHI9IjE4IiBmaWxsPSIjYzk5NTczIi8+DQogIDxjaXJjbGUgY3g9IjMzNiIgY3k9IjIyMiIgcj0iMTgiIGZpbGw9IiNmOWY3ZjEiLz4NCiAgPGNpcmNsZSBjeD0iMzkxIiBjeT0iMjIyIiByPSIxOCIgZmlsbD0iI2E2M2YzZCIvPg0KICA8cGF0aCBkPSJNNDExIDI1NWwyOCAyOC00NS05eiIgZmlsbD0iIzE5MjMzNiIvPg0KICA8cGF0aCBkPSJNMjgyIDMyN2g0MDh2MTcwSDI4MnoiIGZpbGw9IiNhNjNmM2QiLz4NCiAgPHBhdGggZD0iTTMyMiAzNzBoMjk1djdIMzIyem0wIDIyaDIxOHY1SDMyMnoiIGZpbGw9IiNmOWY3ZjEiLz4NCiAgPHBhdGggZD0iTTM2MSA0NDJjMC0yMyAxOC00MSA0MS00MXM0MSAxOCA0MSA0MXYxOWgtODJ6IiBmaWxsPSIjZDdjNWFkIi8+DQogIDxjaXJjbGUgY3g9IjQwMiIgY3k9IjQyNyIgcj0iMTciIGZpbGw9IiMxOTIzMzYiLz4NCiAgPHBhdGggZD0iTTQ2MyA0NDJjMC0yMyAxOC00MSA0MS00MXM0MSAxOCA0MSA0MXYxOWgtODJ6IiBmaWxsPSIjZjFlZWU1Ii8+DQogIDxjaXJjbGUgY3g9IjUwNCIgY3k9IjQyNyIgcj0iMTciIGZpbGw9IiNjOTk1NzMiLz4NCiAgPHBhdGggZD0iTTI4MiA0NjZsMzUgMzFoLTM1eiIgZmlsbD0iI2E2M2YzZCIvPg0KICA8cGF0aCBkPSJNMTUxIDM3NWg4MnY4MmgtODJ6IiBmaWxsPSIjZDdjNWFkIi8+DQogIDxwYXRoIGQ9Ik0xNjkgMzk3aDQ1djVoLTQ1em0wIDE0aDMzdjRoLTMzeiIgZmlsbD0iIzE5MjMzNiIvPg0KICA8Y2lyY2xlIGN4PSIxOTMiIGN5PSI0MzgiIHI9IjkiIGZpbGw9IiNhNjNmM2QiLz4NCiAgPHBhdGggZD0iTTIzMSA0MTZjMzEtMzQgMzQtODggNC0xMjBtMjU1LTE0YzQyIDE3IDYxIDM5IDY5IDU3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNjNmM2QiIHN0cm9rZS1kYXNoYXJyYXk9IjYgOCIgc3Ryb2tlLXdpZHRoPSIzIi8+DQo8L3N2Zz4NCg==" alt="Editorial illustration of overlapping conversation cards connected in a community mosaic." />
-          <figcaption><span>Fig. 03 &nbsp; Stories, identity, and media</span><span>Editorial collage</span></figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-research" aria-label="Collective identity research">
-        
-          <article class="detail-section">
-            <p class="section-index">01</p>
-            <div>
-              <h2>A coalition, not a single culture</h2>
-              
-                <p>“Asian American” has served as a political coalition across people with many national, ethnic, linguistic, and migration histories. The term can make shared struggles visible, but it does not mean everyone has the same experience.</p>
-              
-                <p>Collective identity is continually negotiated: people decide what belongs in the shared story, how to describe common ground, and where important differences remain.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">02</p>
-            <div>
-              <h2>Belonging through shared references</h2>
-              
-                <p>Digital communities such as Subtle Asian Traits circulate jokes and observations about family life, migration, language, and growing up between cultures. A familiar reference can make someone feel recognized without needing to explain its context from scratch.</p>
-              
-                <p>Members build the meaning together by responding, remixing, and sharing. That participation can turn a post into a community reference rather than simply a message from one creator.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">03</p>
-            <div>
-              <h2>Who is included in “relatable”?</h2>
-              
-                <p>The same shorthand that creates recognition can also leave people out. A joke may feel universal to one group while reflecting a narrower set of class, national, generational, or family experiences.</p>
-              
-                <p>Looking closely at who gets to feel represented—and who has to explain why a reference does not fit—helps reveal how online belonging is built and bounded.</p>
-              
-            </div>
-          </article>
-        
-      </section>
-
-      <section class="detail-sources" aria-labelledby="sources-title-collective-identity">
-        <p class="chapter-label">03 <span>/</span> Further reading</p>
-        <h2 id="sources-title-collective-identity">Sources &amp; examples</h2>
-        <p>Continue exploring the history, reporting, and creative work behind this section.</p>
-        <ul>
-          
-            <li><a href="https://www.facebook.com/groups/1343933772408499/" target="_blank" rel="noopener noreferrer">Subtle Asian Traits community <span aria-hidden="true">↗</span></a></li>
-          
-            <li><a href="https://www.nytimes.com/2018/12/11/world/australia/subtle-asian-traits-facebook-group.html" target="_blank" rel="noopener noreferrer">The New York Times: The Rise of Subtle Asian Traits <span aria-hidden="true">↗</span></a></li>
-          
-        </ul>
-      </section>
-
-      <section class="detail-return">
-        <p class="chapter-label">Keep exploring</p>
-        <h2>One story opens onto many more.</h2>
-        <a class="chapter-cta" href="#explore">Return to all research <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
-<div class="offline-research-detail" id="research-digital-contradictions">
-      <section class="detail-hero" aria-labelledby="detail-title-digital-contradictions">
-        <div class="detail-hero-copy">
-          <p class="eyebrow"><span></span>Research 04 / 04</p>
-          <h1 id="detail-title-digital-contradictions">The contradictions of digital representation</h1>
-          <p class="hero-lede">Does greater visibility necessarily mean better representation?</p>
-          <p class="hero-description">Online platforms help creators challenge stereotypes and reach audiences directly, but visibility can coexist with harassment, narrow expectations, and unequal control over distribution.</p>
-          <a class="text-link hero-link" href="#explore">All research sections <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="detail-art">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPg0KICA8dGl0bGUgaWQ9InRpdGxlIj5EaWdpdGFsIGNvbnRyYWRpY3Rpb25zPC90aXRsZT4NCiAgPGRlc2MgaWQ9ImRlc2NyaXB0aW9uIj5BIHBob25lIHNjcmVlbiBzaXRzIGJldHdlZW4gYSBmaWVsZCBvZiBicmlnaHQgc2lnbmFscyBhbmQgYSBzaGFkb3cgb2YgcmVwZWF0ZWQgc2hhcGVzLjwvZGVzYz4NCiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNkN2M1YWQiLz4NCiAgPHBhdGggZD0iTTYxIDcwaDY3OHY0NjBINjF6IiBmaWxsPSIjZjlmN2YxIi8+DQogIDxwYXRoIGQ9Ik02MSA3MGgzMzl2NDYwSDYxeiIgZmlsbD0iI2E2M2YzZCIvPg0KICA8cGF0aCBkPSJNNDAwIDcwaDMzOXY0NjBINDAweiIgZmlsbD0iIzE5MjMzNiIvPg0KICA8cGF0aCBkPSJNOTUgMTE1aDIxMHY4SDk1em0wIDIyaDE1NXY1SDk1eiIgZmlsbD0iI2Y5ZjdmMSIvPg0KICA8Y2lyY2xlIGN4PSIxNDYiIGN5PSIyNDIiIHI9IjM3IiBmaWxsPSIjZTlkZmNmIi8+DQogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjI0MiIgcj0iMzciIGZpbGw9IiNjOTk1NzMiLz4NCiAgPGNpcmNsZSBjeD0iMTk4IiBjeT0iMzI5IiByPSIzNyIgZmlsbD0iI2Y5ZjdmMSIvPg0KICA8cGF0aCBkPSJNOTQgNDE1aDIzNnY2SDk0em0wIDE3aDE3OXY0SDk0eiIgZmlsbD0iI2Y5ZjdmMSIvPg0KICA8cGF0aCBkPSJNNDk1IDExNWgyMDN2OEg0OTV6bTAgMjJoMTcxdjVINDk1eiIgZmlsbD0iI2Q3YzVhZCIvPg0KICA8cGF0aCBkPSJNNDg0IDIzOGgyMjV2MjNINDg0em0wIDU4aDIyNXYyM0g0ODR6bTAgNThoMjI1djIzSDQ4NHptMCA1OGgyMjV2MjNINDg0eiIgZmlsbD0iIzM0NDQ1YSIvPg0KICA8cGF0aCBkPSJNNTIxIDIzOGg5MHYyM2gtOTB6bTYxIDU4aDExMXYyM0g1ODJ6bS03NyA1OGgxMzB2MjNINTA1em05MSA1OGgxMTN2MjNINTk2eiIgZmlsbD0iI2E2M2YzZCIvPg0KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOCA0MDAgMzAyKSI+DQogICAgPHJlY3QgeD0iMzQ4IiB5PSIxODAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMjQ0IiByeD0iMTgiIGZpbGw9IiNmMWVlZTUiIHN0cm9rZT0iIzE5MjMzNiIgc3Ryb2tlLXdpZHRoPSI4Ii8+DQogICAgPHJlY3QgeD0iMzYxIiB5PSIyMDciIHdpZHRoPSI3OCIgaGVpZ2h0PSIxODAiIHJ4PSI0IiBmaWxsPSIjZDdjNWFkIi8+DQogICAgPHBhdGggZD0iTTM3MiAyNjRoNTV2NmgtNTV6bTAgMTZoNDB2NGgtNDB6IiBmaWxsPSIjMTkyMzM2Ii8+DQogICAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzYwIiByPSIyMCIgZmlsbD0iI2E2M2YzZCIvPg0KICAgIDxwYXRoIGQ9Ik0zOTIgMzYwaDE2bS04LTh2MTYiIHN0cm9rZT0iI2Y5ZjdmMSIgc3Ryb2tlLXdpZHRoPSIzIi8+DQogIDwvZz4NCiAgPHBhdGggZD0iTTQwMCA3MHY0NjAiIHN0cm9rZT0iI2Y5ZjdmMSIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNyIvPg0KPC9zdmc+DQo=" alt="Editorial illustration contrasting a bright phone screen with layered, competing signals." />
-          <figcaption><span>Fig. 04 &nbsp; Stories, identity, and media</span><span>Editorial collage</span></figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-research" aria-label="Digital contradictions research">
-        
-          <article class="detail-section">
-            <p class="section-index">01</p>
-            <div>
-              <h2>Visibility is not the same as power</h2>
-              
-                <p>A story can be widely seen without changing who controls production, distribution, or the terms of representation. Counting characters or viral posts tells only part of the story; perspective and agency matter too.</p>
-              
-                <p>Social platforms lower some barriers to publishing, yet recommendation systems and advertising models still influence what audiences encounter and which creators are rewarded.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">02</p>
-            <div>
-              <h2>Stereotypes can travel with the critique</h2>
-              
-                <p>The “perpetual foreigner” stereotype treats Asian Americans as outsiders regardless of where they were born or how long their families have lived in the country. Ken Tanaka’s sketch “What kind of Asian are you?” uses a reversed question to make that double standard visible.</p>
-              
-                <p>A joke or critique can expose a stereotype, but repeated exposure can also circulate the same image beyond the original context. Audiences may interpret the work differently from its creator’s intent.</p>
-              
-            </div>
-          </article>
-        
-          <article class="detail-section">
-            <p class="section-index">03</p>
-            <div>
-              <h2>Ask who benefits from attention</h2>
-              
-                <p>Digital attention is shaped by platform design, moderation, and commercial incentives. Creators can gain direct access to audiences while facing pressure to repeat familiar formats or disclose personal experiences to remain visible.</p>
-              
-                <p>A useful measure of progress asks not only who appears, but who sets the terms, who is heard as an individual, and who benefits from the circulation of a story.</p>
-              
-            </div>
-          </article>
-        
-      </section>
-
-      <section class="detail-sources" aria-labelledby="sources-title-digital-contradictions">
-        <p class="chapter-label">04 <span>/</span> Further reading</p>
-        <h2 id="sources-title-digital-contradictions">Sources &amp; examples</h2>
-        <p>Continue exploring the history, reporting, and creative work behind this section.</p>
-        <ul>
-          
-            <li><a href="https://www.pewresearch.org/race-and-ethnicity/2023/11/30/asian-americans-and-discrimination/" target="_blank" rel="noopener noreferrer">Pew Research Center: Asian Americans and discrimination <span aria-hidden="true">↗</span></a></li>
-          
-            <li><a href="https://www.youtube.com/watch?v=DWynJkN5HbQ" target="_blank" rel="noopener noreferrer">“What kind of Asian are you?” — video <span aria-hidden="true">↗</span></a></li>
-          
-        </ul>
-      </section>
-
-      <section class="detail-return">
-        <p class="chapter-label">Keep exploring</p>
-        <h2>One story opens onto many more.</h2>
-        <a class="chapter-cta" href="#explore">Return to all research <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
 </main>
 
     <footer class="site-footer">
@@ -1148,71 +724,5 @@ button { font: inherit; }
       </a>
       <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
-    <script>
-(() => {
-  const cases = Array.from(document.querySelectorAll("[data-case]"));
-  const chapterButtons = Array.from(document.querySelectorAll("[data-chapter-filter]"));
-  const themeButtons = Array.from(document.querySelectorAll("[data-theme-filter]"));
-  const resultItems = Array.from(document.querySelectorAll("[data-result]"));
-  const chartStatus = document.querySelector(".chart-status");
-  const emptyResults = document.querySelector(".empty-results");
-  const themes = ["cultural", "family", "stereotypes", "belonging"];
-  let activeChapter = "all";
-  let activeTheme = "";
-
-  function updateFilters() {
-    const visibleCases = cases.filter((item) => {
-      const chapterMatches = activeChapter === "all" || item.dataset.chapter === activeChapter;
-      const themeMatches = !activeTheme || item.dataset.themes.split(" ").includes(activeTheme);
-      return chapterMatches && themeMatches;
-    });
-    const visibleIds = new Set(visibleCases.map((item) => item.id));
-
-    resultItems.forEach((item) => {
-      item.hidden = !visibleIds.has(item.dataset.result);
-    });
-    emptyResults.hidden = visibleCases.length > 0;
-
-    themes.forEach((theme) => {
-      const count = cases.filter((item) => {
-        const chapterMatches = activeChapter === "all" || item.dataset.chapter === activeChapter;
-        return chapterMatches && item.dataset.themes.split(" ").includes(theme);
-      }).length;
-      document.querySelector(`[data-count="${theme}"]`).textContent = count;
-      document.querySelector(`[data-bar="${theme}"]`).style.width = `${count * 25}%`;
-    });
-
-    const countLabel = `${visibleCases.length} ${visibleCases.length === 1 ? "case" : "cases"} in view`;
-    chartStatus.textContent = activeTheme
-      ? `${countLabel} · Matching ${themeButtons.find((button) => button.dataset.themeFilter === activeTheme).querySelector("span").textContent}`
-      : `${countLabel} · Select a theme to see its examples`;
-  }
-
-  chapterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeChapter = button.dataset.chapterFilter;
-      chapterButtons.forEach((item) => {
-        const isActive = item === button;
-        item.classList.toggle("is-active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-      updateFilters();
-    });
-  });
-
-  themeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeTheme = activeTheme === button.dataset.themeFilter ? "" : button.dataset.themeFilter;
-      themeButtons.forEach((item) => {
-        const isActive = item.dataset.themeFilter === activeTheme;
-        item.classList.toggle("is-selected", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-      updateFilters();
-    });
-  });
-})();
-
-</script>
   </body>
 </html>

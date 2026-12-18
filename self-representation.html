@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Historical media portrayals and Asian American self-representation through social media, video, and humor." />
+    <title>Self-representation — Digital Identities</title>
+    <style>
+:root {
+  color-scheme: light;
+  --paper: #f9f7f1;
+  --paper-deep: #f1eee5;
+  --ink: #192336;
+  --muted: #656660;
+  --line: #d9d4c8;
+  --red: #a63f3d;
+  --red-dark: #843331;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  transform: translateY(-150%);
+  background: var(--ink);
+  color: white;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(249 247 241 / 96%);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner, .site-footer {
+  display: flex;
+  width: min(100% - 72px, 1280px);
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font: 700 17px/1 var(--mono);
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark { width: 30px; height: 30px; fill: none; stroke: var(--red); stroke-width: 2; }
+
+.primary-nav { display: flex; gap: 28px; }
+
+.primary-nav a, .back-to-top {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-nav a:hover, .back-to-top:hover { color: var(--red); }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.research-page { width: min(100% - 72px, 1170px); margin: auto; padding: 76px 0 100px; }
+
+.chapter-label { margin: 0 0 16px; color: var(--red); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+.chapter-label span { padding: 0 4px; color: #b7ad9d; }
+
+.research-page h1 { margin: 0; font: 500 clamp(42px, 5vw, 66px)/1.08 var(--serif); letter-spacing: -.04em; }
+
+.page-lede { max-width: 720px; margin: 18px 0 0; color: var(--muted); font: 500 21px/1.5 var(--serif); }
+
+.research-topic { margin-top: 62px; padding-top: 30px; border-top: 1px solid var(--line); }
+
+.research-topic h2 { margin: 0; font: 500 clamp(28px, 3.2vw, 38px)/1.2 var(--serif); }
+
+.research-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(28px, 5vw, 72px); margin-top: 28px; }
+
+.research-feature--first { margin-top: 22px; }
+
+.research-feature-copy p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+.research-feature-copy p:last-child { margin-bottom: 0; }
+
+.research-feature-image { display: block; width: 100%; height: auto; }
+
+.research-video-item { min-width: 0; }
+
+.research-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--paper-deep); }
+
+.research-video-link { display: inline-block; margin-top: 8px; color: var(--red-dark); font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+
+.research-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+
+.research-video-grid + .research-feature-copy { margin-top: 25px; }
+
+.site-footer { min-height: 88px; border-top: 1px solid var(--line); }
+
+.site-footer .wordmark { font-size: 11px; }
+
+.back-to-top { color: var(--red-dark); }
+
+@media (max-width: 800px) {
+  .header-inner, .site-footer { width: min(100% - 48px, 640px); }
+  .header-inner { min-height: 68px; }
+  .wordmark { gap: 10px; font-size: 13px; letter-spacing: .08em; }
+  .brand-mark { width: 25px; height: 25px; }
+  .primary-nav { gap: 18px; }
+  .primary-nav a { font-size: 13px; }
+  .research-page { width: min(100% - 48px, 640px); padding: 60px 0 75px; }
+  .research-feature { grid-template-columns: 1fr; gap: 22px; }
+  .research-video-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 560px) {
+  html { scroll-padding-top: 72px; }
+  .header-inner, .site-footer { width: calc(100% - 36px); }
+  .header-inner { min-height: 63px; }
+  .wordmark { gap: 8px; font-size: 10px; letter-spacing: .06em; }
+  .brand-mark { width: 22px; height: 22px; }
+  .primary-nav { gap: 12px; }
+  .primary-nav a { font-size: 11px; }
+  .research-page { width: calc(100% - 36px); padding-top: 46px; }
+  .page-lede { font-size: 19px; }
+  .site-footer { min-height: 74px; }
+  .site-footer .wordmark { font-size: 9px; }
+  .back-to-top { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="index.html#top" aria-label="Digital Identities, back to home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+          </svg>
+          <span>Digital Identities</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html#explore">Research overview</a>
+          <a href="index.html#self-representation">Preview</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="research-page">
+      <p class="chapter-label">01 <span>/</span> Self-representation</p>
+      <h1>Self-representation</h1>
+      <p class="page-lede">How Asian Americans use media and digital platforms to tell their own stories.</p>
+
+      <section class="research-topic" aria-labelledby="historical-context-title">
+        <h2 id="historical-context-title">Historical context</h2>
+        <div class="research-feature research-feature--first">
+          <div class="research-feature-copy">
+            <p>Through the history of U.S. media Asian characters were written with outsider perspectives and expectation, depicting Asians within limited stereotypical roles. Evil antagonists, dependent side characters, or over-sexualized yet minor characters were common film tropes during that period which added to the narrative scarcity of the Asian image. On the other hand, factors such as orientalism reinforced the idea that Asian cultures were fundamentally different from Western society, often portraying them as mysterious, foreign, or even threatening. When these portrayals repeatedly appear throughout the media, they begin to establish expectations of what Asian characters are supposed to look and behave like. The lack of diverse narratives not only limits the roles available to Asian actors but also influences how audiences perceive Asian communities outside of entertainment.</p>
+          </div>
+          <img class="research-feature-image" src="images/fetishization_of_women.png" alt="Asian women depicted in a sexualized stage performance, illustrating a stereotyped media portrayal" loading="lazy">
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="self-representation-title">
+        <h2 id="self-representation-title">Self-representation</h2>
+        <div class="research-feature">
+          <div class="research-video-item">
+            <iframe class="research-video" src="https://www.youtube.com/embed/nbhsXa7FzUM" title="Growing Up Chinese American | MY STRUGGLES" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <a class="research-video-link" href="https://www.youtube.com/watch?v=nbhsXa7FzUM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="research-feature-copy">
+            <p>Social media platforms such as Tik Tok and youtube provide individuals direct control over the content shown. While mainstream media may not accurately portray Asian Americans, Social media provides users the opportunity to express different narratives. While many Asian ethnic groups are normally mischaracterized under the generic “Asian” category, it is through social media that this distinction is clearly revealed.</p>
+            <p>Chapter 10 of Khanna connects to this idea of self-representation through its exploration of pan-Asian idealism and the importance of establishing an identity beyond Western perspectives. The reading discusses how Asian intellectuals developed their own ideas about Asian identity rather than allowing Western interpretations to define their cultures and values. This relates to how Asian Americans have increasingly used social media to take control of their own narratives. Instead of being limited to stereotypes commonly found in traditional media, creators can share their personal experiences, cultural backgrounds, and perspectives. Both demonstrate the importance of having the ability to define one's own identity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="growing-up-asian-title">
+        <h2 id="growing-up-asian-title">#Growing Up Asian</h2>
+        <div class="research-feature">
+          <div class="research-video-item">
+            <iframe class="research-video" src="https://www.youtube.com/embed/B6ytGqbFyKA" title="Growing up JAPANESE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <a class="research-video-link" href="https://www.youtube.com/watch?v=B6ytGqbFyKA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="research-feature-copy">
+            <p>While the two videos on Asian life seemingly follow the standard “Growing up Asian” format, in comparison to videos with similar titles, the contents widely differ because being Asian doesn’t follow the stereotypical examples in older media. We can observe this pattern in Tik Tok through trends such as “We're Asian, of course...,” where creators use the same format to cultivate a shared identity. However, they are still able to communicate different experiences of their upbringing because the Asian experience isn't the one-dimensional stereotype that older media painted Asians to be.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="cultural-expression-title">
+        <div class="research-video-grid">
+          <div class="research-video-item">
+            <iframe class="research-video" src="https://www.youtube.com/embed/miD_TWmdGIY" title="When Asian Is a Difficulty Mode" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <a class="research-video-link" href="https://www.youtube.com/watch?v=miD_TWmdGIY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="research-video-item">
+            <iframe class="research-video" src="https://www.youtube.com/embed/xfeys7Jfnx8" title="Nice Guys" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <a class="research-video-link" href="https://www.youtube.com/watch?v=xfeys7Jfnx8" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="research-video-item">
+            <iframe class="research-video" src="https://www.youtube.com/embed/5Zg14E1vjms" title="The Family Dinner - High Expectasians Ep 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <a class="research-video-link" href="https://www.youtube.com/watch?v=5Zg14E1vjms" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+        </div>
+        <div class="research-feature-copy">
+          <h2 id="cultural-expression-title">Cultural expression through humor</h2>
+          <p>Since the start of Asian content on youtube, humor has been the medium for Asian creators to communicate the cultural experiences without explicitly stating them. You often find recurring jokes such as disappointed parents, being labeled as a failure, or the humiliation of lacking a romantic relationship which purposefully relate to the struggles of living in an Asian household. Within the three videos shown above, the specific jokes mentioned are brought up 3-5 times. Using humor as a communication tool is effective not because of their appeal to an Asian demographic but because many of these “Asian” jokes don’t require extra context for outsiders to understand. This breaks down the abstractions created by cultural barriers and creates an environment for Asian Americans to express their culture without any restrictions.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="index.html#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+        </svg>
+        <span>Digital Identities</span>
+      </a>
+      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
