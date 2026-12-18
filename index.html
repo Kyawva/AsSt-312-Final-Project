@@ -196,7 +196,7 @@ button { font: inherit; }
 
 .section-note { margin-bottom: 8px; color: var(--muted); font: 12px var(--mono); }
 
-.inquiry-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.inquiry-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 .inquiry-card {
   position: relative;
@@ -252,23 +252,21 @@ button { font: inherit; }
   letter-spacing: -.04em;
 }
 
-.chapter-question { max-width: 490px; margin: 0 0 42px; font: 500 21px/1.45 var(--serif); }
+.chapter-question { max-width: 490px; margin: 0 0 20px; font: 500 clamp(26px, 2.4vw, 30px)/1.35 var(--serif); }
 
-.small-heading { margin: 0 0 10px; color: var(--red); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-
-.chapter-intro > p:last-child { max-width: 520px; margin: 0; color: var(--muted); font-size: 15px; }
-
-.case-heading { margin-bottom: 14px; }
+.chapter-intro .chapter-cta { margin-top: 0; }
 
 .case-card { padding: 22px 24px 18px; border: 1px solid var(--line); background: #fcfbf7; }
 
 .case-card + .case-card { margin-top: 15px; }
 
+.case-column-image { display: block; width: 100%; height: auto; }
+
 .case-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; font: 10px/1.5 var(--mono); }
 
-.case-meta a, .reporting-link { color: var(--red-dark); text-decoration: none; }
+.case-meta a { color: var(--red-dark); text-decoration: none; }
 
-.case-meta a:hover, .reporting-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.case-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .media-type { color: var(--muted); }
 
@@ -280,15 +278,26 @@ button { font: inherit; }
 
 .case-card > p:not(.case-byline) { margin: 0; font-size: 14px; line-height: 1.65; }
 
-.reporting-link { display: inline-block; margin-top: 15px; font-size: 12px; font-weight: 700; }
+.tiktok-thumbnail { display: block; width: min(100%, 400px); height: auto; margin: 18px auto 0; }
 
-.reporting-link span { color: var(--muted); font-weight: 400; }
+.case-card > .case-caption { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 
-.case-analysis { margin-top: 18px; border-top: 1px solid var(--line); }
+.tiktok-watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 11px 16px;
+  border: 1px solid var(--red-dark);
+  background: var(--red-dark);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s ease, border-color .18s ease;
+}
 
-.case-analysis summary { padding-top: 12px; color: var(--red-dark); cursor: pointer; font-size: 12px; font-weight: 700; }
-
-.case-analysis p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+.tiktok-watch-link:hover { border-color: var(--red); background: var(--red); }
 
 .takeaway { margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--line); }
 
@@ -576,13 +585,13 @@ button { font: inherit; }
               <p>How are Asian Americans using media and digital platforms to tell their own stories?</p>
               <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="inquiry-card" href="#collective-identity">
+            <a class="inquiry-card" href="collective-identity.html">
               <span class="inquiry-number">02</span>
               <h3>Collective identity</h3>
               <p>How do shared experiences create a sense of belonging?</p>
               <span class="inquiry-cta">Explore more <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="inquiry-card" href="#digital-contradictions">
+            <a class="inquiry-card" href="digital-contradictions.html">
               <span class="inquiry-number">03</span>
               <h3>Digital contradictions</h3>
               <p>Does greater visibility necessarily mean better representation?</p>
@@ -599,31 +608,10 @@ button { font: inherit; }
               <p class="chapter-label">01 <span>/</span> Self-representation</p>
               <h2 id="self-title">From representation to self-representation</h2>
               <p class="chapter-question">How are Asian Americans using digital platforms to tell their own stories?</p>
-              <h3 class="small-heading">Background</h3>
-              <p>American film and television have often given Asian characters limited roles or treated them as outsiders. Publishing online offers a different route: creators can decide who the story follows and which details deserve attention.</p>
+              <a class="chapter-cta" href="self-representation.html">Explore more <span aria-hidden="true">↗</span></a>
             </div>
             <div class="case-column">
-              <p class="small-heading case-heading">Case studies</p>
-              <article class="case-card">
-                <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube trailer</span><a href="https://www.youtube.com/watch?v=RofpAjqwMa8" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
-                <h3>The Farewell</h3>
-                <p class="case-byline">Lulu Wang · A24</p>
-                <p>Billi returns to China for a family gathering built around a secret: her grandmother hasn’t been told about her diagnosis.</p>
-                <details class="case-analysis">
-                  <summary>Example analysis</summary>
-                  <p>A family dilemma makes room for a specific story without asking one character to represent an entire culture.</p>
-                </details>
-              </article>
-              <article class="case-card">
-                <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube short</span><a href="https://www.youtube.com/watch?v=yU58jrx4pXs" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
-                <h3>Just Another Nice Guy — Part 1</h3>
-                <p class="case-byline">Wong Fu Productions</p>
-                <p>The first installment of a creator-led web series centers Asian American actors in a story about friendship and romantic expectations.</p>
-                <details class="case-analysis">
-                  <summary>Example analysis</summary>
-                  <p>Putting Asian American leads at the center of a familiar romantic comedy broadens who gets to inhabit an everyday story.</p>
-                </details>
-              </article>
+              <img class="case-column-image" src="images/asian_group.png" alt="Four Asian content creators posing together against a red YouTube backdrop" loading="lazy">
             </div>
           </div>
           <div class="takeaway">
@@ -634,7 +622,6 @@ button { font: inherit; }
               <p class="takeaway-content">Self-representation lets people shape the stories told about them. These examples center specific, everyday experiences without asking one character or creator to speak for everyone.</p>
             </details>
           </div>
-          <a class="chapter-cta" href="self-representation.html">Explore more <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="chapter" id="collective-identity" aria-labelledby="collective-title">
@@ -643,21 +630,15 @@ button { font: inherit; }
               <p class="chapter-label">02 <span>/</span> Collective identity</p>
               <h2 id="collective-title">From individual experiences to collective identity</h2>
               <p class="chapter-question">How do shared experiences create a sense of belonging?</p>
-              <h3 class="small-heading">Background</h3>
-              <p>“Asian American” emerged as a political coalition rather than a single culture. Online communities likewise bring different experiences together, often through humor and recognizable details of everyday life.</p>
+              <a class="chapter-cta" href="collective-identity.html">Explore more <span aria-hidden="true">↗</span></a>
             </div>
             <div class="case-column">
-              <p class="small-heading case-heading">Case studies</p>
               <article class="case-card">
-                <div class="case-meta"><span class="media-type"><span aria-hidden="true">◉</span> Facebook community</span><a href="https://www.facebook.com/groups/1343933772408499/" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
-                <h3>Subtle Asian Traits</h3>
-                <p class="case-byline">Member-created diaspora community</p>
-                <p>A Facebook group founded in Australia became a transnational space for sharing jokes about immigrant families and growing up in Asian diasporas, including in the United States.</p>
-                <a class="reporting-link" href="https://www.nytimes.com/2018/12/11/world/australia/subtle-asian-traits-facebook-group.html" target="_blank" rel="noopener noreferrer">Read public reporting <span>(new tab) ↗</span></a>
-                <details class="case-analysis">
-                  <summary>Example analysis</summary>
-                  <p>Shared humor can make people feel recognized while leaving out people whose lives do not fit the familiar shorthand.</p>
-                </details>
+                <div class="case-meta"><span class="media-type">TikTok video</span></div>
+                <h3>Growing up with immigrant parents</h3>
+                <p class="case-caption">The creator reads her emotional college essay about growing up with immigrant parents and struggling with their expectations, which resonated with many Asian American viewers.</p>
+                <img class="tiktok-thumbnail" src="images/berk.png" alt="Jubeen Park reading his college essay, with on-screen text saying the essay helped him get into UC Berkeley" loading="lazy">
+                <a class="tiktok-watch-link" href="https://www.tiktok.com/@jubeenpark/video/7233960720541469995" target="_blank" rel="noopener noreferrer">Watch the TikTok video <span aria-hidden="true">↗</span></a>
               </article>
             </div>
           </div>
@@ -666,10 +647,9 @@ button { font: inherit; }
             <p class="takeaway-instruction">Click the blank area below to reveal the takeaway.</p>
             <details class="takeaway-disclosure">
               <summary><span class="visually-hidden">Click to reveal the takeaway</span></summary>
-              <p class="takeaway-content">Shared humor and memes can build belonging through participation, but shorthand may leave out people whose lives do not fit. Ask whose experiences are treated as relatable and whose need more explanation.</p>
+              <p class="takeaway-content">An individual’s experience becomes a collective experience when others can relate their own upbringing, struggles, and relationships within someone else's story</p>
             </details>
           </div>
-          <a class="chapter-cta" href="#collective-identity">Explore more <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="chapter" id="digital-contradictions" aria-labelledby="contradictions-title">
@@ -678,21 +658,10 @@ button { font: inherit; }
               <p class="chapter-label">03 <span>/</span> Digital contradictions</p>
               <h2 id="contradictions-title">The contradictions of digital representation</h2>
               <p class="chapter-question">Does greater visibility necessarily mean better representation?</p>
-              <h3 class="small-heading">Background</h3>
-              <p>The “perpetual foreigner” stereotype treats Asian Americans as if they must come from somewhere else. Online creators can contest that assumption, but platforms also circulate the stereotypes they’re contesting.</p>
+              <a class="chapter-cta" href="digital-contradictions.html">Explore more <span aria-hidden="true">↗</span></a>
             </div>
             <div class="case-column">
-              <p class="small-heading case-heading">Case studies</p>
-              <article class="case-card">
-                <div class="case-meta"><span class="media-type"><span aria-hidden="true">▶</span> YouTube sketch</span><a href="https://www.youtube.com/watch?v=DWynJkN5HbQ" target="_blank" rel="noopener noreferrer">Original source <span aria-hidden="true">↗</span></a></div>
-                <h3>What kind of Asian are you?</h3>
-                <p class="case-byline">Ken Tanaka &amp; David Neptune</p>
-                <p>A man asks a woman where she is “really” from. When she asks about his ancestry in return, the exchange exposes the double standard.</p>
-                <details class="case-analysis">
-                  <summary>Example analysis</summary>
-                  <p>Reversing the question makes a familiar assumption visible and asks the audience to notice who is expected to explain their ancestry.</p>
-                </details>
-              </article>
+              <img class="case-column-image" src="images/digital_con.png" alt="Collage of a man's face assembled from overlapping photographs, with Asian cultural objects around it" loading="lazy">
             </div>
           </div>
           <div class="takeaway">
@@ -700,10 +669,9 @@ button { font: inherit; }
             <p class="takeaway-instruction">Click the blank area below to reveal the takeaway.</p>
             <details class="takeaway-disclosure">
               <summary><span class="visually-hidden">Click to reveal the takeaway</span></summary>
-              <p class="takeaway-content">Visibility is not the same as representational power. Consider who sets the terms of representation and who benefits from attention. A critique can expose a stereotype while also risking its repetition.</p>
+              <p class="takeaway-content">Visibility doesn’t correlate representational power. Asian representation doesn’t follow one popular narrative, it is formed through the collection of diverse experiences.</p>
             </details>
           </div>
-          <a class="chapter-cta" href="#digital-contradictions">Explore more <span aria-hidden="true">↗</span></a>
         </section>
       </div>
 

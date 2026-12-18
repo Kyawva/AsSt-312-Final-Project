@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Visibility, selective representation, and inclusion in Asian American digital media." />
+    <title>Digital Contradictions — Digital Identities</title>
+    <style>
+:root {
+  color-scheme: light;
+  --paper: #f9f7f1;
+  --paper-deep: #f1eee5;
+  --ink: #192336;
+  --muted: #656660;
+  --line: #d9d4c8;
+  --red: #a63f3d;
+  --red-dark: #843331;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  transform: translateY(-150%);
+  background: var(--ink);
+  color: white;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(249 247 241 / 96%);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner, .site-footer {
+  display: flex;
+  width: min(100% - 72px, 1280px);
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font: 700 17px/1 var(--mono);
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark { width: 30px; height: 30px; fill: none; stroke: var(--red); stroke-width: 2; }
+
+.primary-nav { display: flex; gap: 28px; }
+
+.primary-nav a, .back-to-top {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-nav a:hover, .back-to-top:hover { color: var(--red); }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.research-page { width: min(100% - 72px, 1170px); margin: auto; padding: 76px 0 100px; }
+
+.chapter-label { margin: 0 0 16px; color: var(--red); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+.chapter-label span { padding: 0 4px; color: #b7ad9d; }
+
+.research-page h1 { margin: 0; font: 500 clamp(42px, 5vw, 66px)/1.08 var(--serif); letter-spacing: -.04em; }
+
+.page-lede { max-width: 720px; margin: 18px 0 0; color: var(--muted); font: 500 21px/1.5 var(--serif); }
+
+.research-topic { margin-top: 62px; padding-top: 30px; border-top: 1px solid var(--line); }
+
+.research-topic h2 { margin: 0; font: 500 clamp(28px, 3.2vw, 38px)/1.2 var(--serif); }
+
+.topic-question { max-width: 820px; margin: 18px 0 0; color: var(--muted); font: 500 20px/1.55 var(--serif); }
+
+.research-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(28px, 5vw, 72px); margin-top: 28px; }
+
+.research-feature + .research-feature { margin-top: 52px; }
+
+.research-feature-copy p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+.research-feature-copy p:last-child { margin-bottom: 0; }
+
+.research-feature-image { display: block; width: 100%; max-height: 640px; object-fit: contain; }
+
+.site-footer { min-height: 88px; border-top: 1px solid var(--line); }
+
+.site-footer .wordmark { font-size: 11px; }
+
+.back-to-top { color: var(--red-dark); }
+
+@media (max-width: 800px) {
+  .header-inner, .site-footer { width: min(100% - 48px, 640px); }
+  .header-inner { min-height: 68px; }
+  .wordmark { gap: 10px; font-size: 13px; letter-spacing: .08em; }
+  .brand-mark { width: 25px; height: 25px; }
+  .primary-nav { gap: 18px; }
+  .primary-nav a { font-size: 13px; }
+  .research-page { width: min(100% - 48px, 640px); padding: 60px 0 75px; }
+  .research-feature { grid-template-columns: 1fr; gap: 22px; }
+  .research-feature-image { max-height: 540px; }
+}
+
+@media (max-width: 560px) {
+  html { scroll-padding-top: 72px; }
+  .header-inner, .site-footer { width: calc(100% - 36px); }
+  .header-inner { min-height: 63px; }
+  .wordmark { gap: 8px; font-size: 10px; letter-spacing: .06em; }
+  .brand-mark { width: 22px; height: 22px; }
+  .primary-nav { gap: 12px; }
+  .primary-nav a { font-size: 11px; }
+  .research-page { width: calc(100% - 36px); padding-top: 46px; }
+  .page-lede { font-size: 19px; }
+  .topic-question { font-size: 18px; }
+  .site-footer { min-height: 74px; }
+  .site-footer .wordmark { font-size: 9px; }
+  .back-to-top { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="index.html#top" aria-label="Digital Identities, back to home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+          </svg>
+          <span>Digital Identities</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html#explore">Research overview</a>
+          <a href="index.html#digital-contradictions">Preview</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="research-page">
+      <p class="chapter-label">03 <span>/</span> Digital contradictions</p>
+      <h1>Digital contradictions</h1>
+      <p class="page-lede">Visibility can expand opportunities for representation while leaving important voices overlooked.</p>
+
+      <section class="research-topic" aria-labelledby="visibility-title">
+        <h2 id="visibility-title">Visibility without necessarily achieving representation</h2>
+        <p class="topic-question">Even though social media has expanded opportunities for Asian Americans to represent themselves, does greater visibility translate into more diverse or nuanced portrayals of Asian American experiences?</p>
+        <div class="research-feature">
+          <div class="research-feature-copy">
+            <p>It is important to recognize that content that emphasizes shared experiences to help form solidarity within a community doesn’t necessarily mean the entire community expresses similar feelings towards that experience. A second-generation Korean American may post a TikTok discussing living with immigrant parents, but this experience doesn’t apply to all Asian Americans. While searching through YouTube, content relating to Japanese, Korean, and Chinese cultures frequently appear among the most visible examples of Asian representation.</p>
+            <p>However, do these online depictions of East Asian Americans apply to Southeast Asian Americans? Although social media has allowed Asian Americans to challenge the generalizations established by mainstream media, it can also perpetuate them through the disproportionate visibility of certain ethnic groups. This creates a contradiction within digital representation: the same platforms that provide opportunities for underrepresented communities to share their experiences can also contribute to the exclusion of other voices. The impact of social media should therefore not be measured solely by how much Asian representation has increased, but also by whose experiences are being represented and whose remain overlooked.</p>
+          </div>
+          <img class="research-feature-image" src="images/visibilit_1.png" alt="A collage of Asian online creators shown in individual portrait tiles" loading="lazy">
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="representation-title">
+        <h2 id="representation-title">Considering representation as a whole</h2>
+        <div class="research-feature">
+          <img class="research-feature-image" src="images/visiblity_part_2.png" alt="A collage of individuals and families from diverse backgrounds" loading="lazy">
+          <div class="research-feature-copy">
+            <p>In order to address this issue of selective narration among Asian experiences, we first should ask ourselves a simple question: what would complete inclusion look like? While we could simply start supporting smaller creators online, this solution would only be a temporary solution to the problem. The real issue is related to how we perceive online content. We often focus on whether content is positive or negative, popular or authentic, rather than recognizing the nuances behind each story. Instead of expecting a single portrayal to accurately represent an entire community, we should recognize the value of having multiple narratives that reflect the different experiences, perspectives, and contradictions within Asian American communities. A creator sharing a positive experience with their cultural identity doesn’t invalidate someone else's negative experience. It’s just like how a popular portrayal does not necessarily make it representative of everyone. Meaningful representation is not about finding one definitive Asian American experience, but allowing different experiences to coexist without one being treated as the standard.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="index.html#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+        </svg>
+        <span>Digital Identities</span>
+      </a>
+      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

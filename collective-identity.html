@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Shared experiences, anti-Asian discrimination, and collective advocacy in Asian communities." />
+    <title>Collective Identity — Digital Identities</title>
+    <style>
+:root {
+  color-scheme: light;
+  --paper: #f9f7f1;
+  --paper-deep: #f1eee5;
+  --ink: #192336;
+  --muted: #656660;
+  --line: #d9d4c8;
+  --red: #a63f3d;
+  --red-dark: #843331;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  transform: translateY(-150%);
+  background: var(--ink);
+  color: white;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(249 247 241 / 96%);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner, .site-footer {
+  display: flex;
+  width: min(100% - 72px, 1280px);
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  font: 700 17px/1 var(--mono);
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark { width: 30px; height: 30px; fill: none; stroke: var(--red); stroke-width: 2; }
+
+.primary-nav { display: flex; gap: 28px; }
+
+.primary-nav a, .back-to-top {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-nav a:hover, .back-to-top:hover { color: var(--red); }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.research-page { width: min(100% - 72px, 1170px); margin: auto; padding: 76px 0 100px; }
+
+.chapter-label { margin: 0 0 16px; color: var(--red); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+.chapter-label span { padding: 0 4px; color: #b7ad9d; }
+
+.research-page h1 { margin: 0; font: 500 clamp(42px, 5vw, 66px)/1.08 var(--serif); letter-spacing: -.04em; }
+
+.page-lede { max-width: 720px; margin: 18px 0 0; color: var(--muted); font: 500 21px/1.5 var(--serif); }
+
+.research-topic { margin-top: 62px; padding-top: 30px; border-top: 1px solid var(--line); }
+
+.research-topic h2 { margin: 0; font: 500 clamp(28px, 3.2vw, 38px)/1.2 var(--serif); }
+
+.research-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(28px, 5vw, 72px); margin-top: 28px; }
+
+.research-feature--first { margin-top: 22px; }
+
+.research-feature-copy p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+.research-feature-copy p:last-child { margin-bottom: 0; }
+
+.research-feature-image { display: block; width: 100%; max-height: 640px; object-fit: contain; }
+
+.source-list { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+
+.source-list a { color: var(--red-dark); font-weight: 700; text-underline-offset: 4px; }
+
+.source-list a:hover { color: var(--red); }
+
+.site-footer { min-height: 88px; border-top: 1px solid var(--line); }
+
+.site-footer .wordmark { font-size: 11px; }
+
+.back-to-top { color: var(--red-dark); }
+
+@media (max-width: 800px) {
+  .header-inner, .site-footer { width: min(100% - 48px, 640px); }
+  .header-inner { min-height: 68px; }
+  .wordmark { gap: 10px; font-size: 13px; letter-spacing: .08em; }
+  .brand-mark { width: 25px; height: 25px; }
+  .primary-nav { gap: 18px; }
+  .primary-nav a { font-size: 13px; }
+  .research-page { width: min(100% - 48px, 640px); padding: 60px 0 75px; }
+  .research-feature { grid-template-columns: 1fr; gap: 22px; }
+  .research-feature-image { max-height: 540px; }
+}
+
+@media (max-width: 560px) {
+  html { scroll-padding-top: 72px; }
+  .header-inner, .site-footer { width: calc(100% - 36px); }
+  .header-inner { min-height: 63px; }
+  .wordmark { gap: 8px; font-size: 10px; letter-spacing: .06em; }
+  .brand-mark { width: 22px; height: 22px; }
+  .primary-nav { gap: 12px; }
+  .primary-nav a { font-size: 11px; }
+  .research-page { width: calc(100% - 36px); padding-top: 46px; }
+  .page-lede { font-size: 19px; }
+  .site-footer { min-height: 74px; }
+  .site-footer .wordmark { font-size: 9px; }
+  .back-to-top { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="index.html#top" aria-label="Digital Identities, back to home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+          </svg>
+          <span>Digital Identities</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="index.html#explore">Research overview</a>
+          <a href="index.html#collective-identity">Preview</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="research-page">
+      <p class="chapter-label">02 <span>/</span> Collective identity</p>
+      <h1>Collective identity</h1>
+      <p class="page-lede">How shared experiences and advocacy help communities build connection and make their voices heard.</p>
+
+      <section class="research-topic" aria-labelledby="shared-experiences-title">
+        <h2 id="shared-experiences-title">Shared experiences</h2>
+        <div class="research-feature research-feature--first">
+          <div class="research-feature-copy">
+            <p>Online Asian communities regularly circulate jokes and observations about family life, migration, language, and growing up, but this isn’t rooted in discrimination or racism. A collective identity requires unity, and one way to develop that is through the recognition of experiences that members assumed were unique to them. A TikTok talking about the struggles of living with strict parents, or a video discussing the overwhelming burden of academic perfection, become familiar references to past situations in another person's life. It’s these shared experiences that help build meaning within a community.</p>
+            <p>This phenomenon, “collective effervescence,” appears in various forms. Even knowing that someone shares the same birthday as you builds a sense of trust because your emotions synchronize to the feeling of being connected. Online videos about the shared experience of Asian struggles or life are no different, as feelings of nostalgia and relatability become the foundation for trust and unity.</p>
+          </div>
+          <img class="research-feature-image" src="images/asian_group.png" alt="Four Asian content creators posing together against a red YouTube backdrop" loading="lazy">
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="asian-hate-title">
+        <h2 id="asian-hate-title">Asian hate</h2>
+        <div class="research-feature">
+          <img class="research-feature-image" src="images/pew.png" alt="Pew Research Center chart showing the share of Asian adults who personally know someone threatened or attacked because of race or ethnicity since COVID-19 began; 32 percent overall and 39 percent among Chinese adults" loading="lazy">
+          <div class="research-feature-copy">
+            <p>Discrimination and prejudice towards Asians have existed for many years. Whether that’d be in the form of violent targeted attacks or mass online harassment, the hate expressed towards Asians from certain groups hasn’t disappeared. Looking back at the anti-Asian sentiment during the COVID-19 virus, a virus that was mischaracterized as the “Chinese virus,” many Asian ethnic groups were targeted victims to heightened levels of discrimination and violence as a result of the outbreak. Using the Pew research study, about 40% of Chinese Americans know someone who was threatened or attacked because of their race. Even when viewing the smallest percentage, at least 20% of Asian Americans knew someone who became a victim of Asian discrimination. Although the pandemic is long past, that doesn’t mean Asian hate has ended.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="stop-asian-hate-title">
+        <h2 id="stop-asian-hate-title">#StopAsianHate</h2>
+        <div class="research-feature">
+          <div class="research-feature-copy">
+            <p>While the pandemic brought a wave of hate toward Asians, it also brought a wave of support, much of it through social media. On TikTok, the #StopAsianHate hashtag became a space where Asians and their allies spoke out against discrimination and shared their experiences. The hashtag had 1.6 billion views when Jacques et al. (2023) conducted their study, and the 100 videos they reviewed alone drew over 274 million views, about 60 million likes, and more than 2.8 million shares. Videos that raised awareness of Asian hate and hate crimes, or focused on abuse, were shared more than videos without those themes, suggesting that viewers wanted to amplify these stories rather than let them go unnoticed.</p>
+          </div>
+          <img class="research-feature-image" src="images/stop_asian_hate.png" alt="A protester holding a Stop Asian Hate sign at a demonstration" loading="lazy">
+        </div>
+        <div class="research-feature">
+          <img class="research-feature-image" src="images/jacky.png" alt="A protester holding a We Are All Jacky sign at a demonstration" loading="lazy">
+          <div class="research-feature-copy">
+            <p>In modern times, the trend is experiencing a new wave of Asian advocacy as it has shifted its attention towards the fatal beating of Chinese immigrant Jacky Liang. The hashtag is being associated with recent nationwide protests as Jacky's death has become the centerpoint for the public’s outcry. Years of prejudice, racism, and discrimination have led to the collective effort of Asian and Asian Americans to push an agenda of mass public awareness because now more than ever it is imperative for the larger and perhaps unaware majority to hear their concerns. With sites such as TikTok, even smaller creators are able to find their voice within this situation as anti-Asian hate is an issue for all Asian and Asian Americans in the world.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-topic" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ul class="source-list">
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10953867/pdf/main.pdf#page=1" target="_blank" rel="noopener noreferrer">#StopAsianHate: A content analysis of TikTok videos focused on racial discrimination against Asians and Asian Americans during the COVID-19 pandemic</a></li>
+          <li><a href="https://www.pewresearch.org/race-and-ethnicity/2023/11/30/asian-americans-and-discrimination-during-the-covid-19-pandemic/" target="_blank" rel="noopener noreferrer">Asian Americans and COVID-19 discrimination — Pew Research Center</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="index.html#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h10v10H19z" />
+        </svg>
+        <span>Digital Identities</span>
+      </a>
+      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
